@@ -94,7 +94,7 @@ int main()
 
     return 0;
 }
-
+---output---
 --- STACK MENU ---
 1. Push
 2. Pop
