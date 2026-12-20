@@ -1,0 +1,60 @@
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *left, *right;
+};
+
+struct Node* insert(struct Node* root, int value) {
+    if (root == NULL) {
+        struct Node* newNode =
+            (struct Node*)malloc(sizeof(struct Node));
+
+        newNode->data = value;
+        newNode->left = NULL;
+        newNode->right = NULL;
+
+        return newNode;
+    }
+
+    if (value < root->data)
+        root->left = insert(root->left, value);
+    else if (value > root->data)
+        root->right = insert(root->right, value);
+
+    return root;
+}
+
+int findMin(struct Node* root) {
+    while (root->left != NULL)
+        root = root->left;
+
+    return root->data;
+}
+
+int findMax(struct Node* root) {
+    while (root->right != NULL)
+        root = root->right;
+
+    return root->data;
+}
+
+int main() {
+    struct Node* root = NULL;
+
+    int values[] = {50, 30, 70, 20, 40, 60, 90};
+
+    for (int i = 0; i < 7; i++) {
+        root = insert(root, values[i]);
+    }
+
+    printf("Minimum Value: %d\n", findMin(root));
+    printf("Maximum Value: %d\n", findMax(root));
+
+    return 0;
+}
+----OUTPUT----
+Minimum Value: 20
+Maximum Value: 90
