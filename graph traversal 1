@@ -1,0 +1,86 @@
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int vertex;
+    struct Node* next;
+};
+
+struct Node* adj[10];
+int visited[10];
+int n;
+
+void addEdge(int u, int v) {
+    struct Node* newNode =
+        (struct Node*)malloc(sizeof(struct Node));
+
+    newNode->vertex = v;
+    newNode->next = adj[u];
+    adj[u] = newNode;
+
+    newNode = (struct Node*)malloc(sizeof(struct Node));
+
+    newNode->vertex = u;
+    newNode->next = adj[v];
+    adj[v] = newNode;
+}
+
+void DFS(int vertex) {
+    struct Node* temp;
+
+    visited[vertex] = 1;
+    printf("%d ", vertex);
+
+    temp = adj[vertex];
+
+    while (temp != NULL) {
+        int connected = temp->vertex;
+
+        if (!visited[connected]) {
+            DFS(connected);
+        }
+
+        temp = temp->next;
+    }
+}
+
+int main() {
+    int edges, u, v, start, i;
+
+    printf("Enter number of vertices: ");
+    scanf("%d", &n);
+
+    for (i = 0; i < n; i++)
+        adj[i] = NULL;
+
+    printf("Enter number of edges: ");
+    scanf("%d", &edges);
+
+    printf("Enter edges:\n");
+
+    for (i = 0; i < edges; i++) {
+        scanf("%d %d", &u, &v);
+        addEdge(u, v);
+    }
+
+    printf("Enter starting vertex: ");
+    scanf("%d", &start);
+
+    printf("DFS Traversal: ");
+    DFS(start);
+
+    return 0;
+}
+----OUTPUT----
+Enter number of vertices: 5
+Enter number of edges: 5
+Enter edges:
+0 1
+0 2
+1 3
+2 4
+3 4
+Enter starting vertex: 0
+
+DFS Traversal: 0 2 4 3 1
